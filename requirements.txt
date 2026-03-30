@@ -1,0 +1,7 @@
+yfinance
+pandas
+fastapi
+uvicorn
+sqlalchemy
+scikit-learn
+requests

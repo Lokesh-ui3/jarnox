@@ -1,0 +1,13 @@
+version: '3.8'
+
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      # Mount app.db so data is persisted across container restarts
+      - ./app.db:/app/app.db
+    environment:
+      - PYTHONUNBUFFERED=1
+    restart: unless-stopped

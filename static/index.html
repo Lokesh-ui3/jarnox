@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jarnox Stock Intelligence</title>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <span class="logo-icon">🚀</span>
+                    <h1>Jarnox Intelligence</h1>
+                </div>
+                <p class="subtitle">Select a company to analyze</p>
+            </div>
+            
+            <ul id="company-list" class="company-list">
+                <!-- Injected via JS -->
+                <li class="loading">Loading endpoints...</li>
+            </ul>
+
+            <div class="sidebar-footer">
+                <button id="compare-modal-btn" class="action-btn">
+                    <span class="icon">⚡</span> Compare Stocks
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Dashboard -->
+        <main class="dashboard" id="main-dashboard" style="display: none;">
+            <header class="dashboard-header">
+                <div>
+                    <h2 id="current-ticker">TICKER</h2>
+                    <p class="last-updated">Real-time Historical Data</p>
+                </div>
+                <div class="duration-filters">
+                    <button class="filter-btn active" data-days="30">30D</button>
+                    <button class="filter-btn" data-days="90">90D</button>
+                    <button class="filter-btn" data-days="180">180D</button>
+                </div>
+            </header>
+
+            <!-- KPI Cards -->
+            <section class="kpi-grid">
+                <div class="kpi-card">
+                    <div class="kpi-label">52-Week High</div>
+                    <div class="kpi-value positive" id="kpi-high">--</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-label">52-Week Low</div>
+                    <div class="kpi-value negative" id="kpi-low">--</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-label">Average Close</div>
+                    <div class="kpi-value neutral" id="kpi-avg">--</div>
+                </div>
+                <div class="kpi-card highlight">
+                    <div class="kpi-label">Current Close</div>
+                    <div class="kpi-value" id="kpi-current">--</div>
+                    <div class="kpi-subtext" id="kpi-return">--</div>
+                </div>
+            </section>
+
+            <!-- Chart Area -->
+            <section class="chart-container">
+                <canvas id="stockChart"></canvas>
+            </section>
+        </main>
+
+        <!-- Initial Blank State -->
+        <main class="blank-state" id="blank-state">
+            <div class="rocket">📈</div>
+            <h2>Welcome to Data Intelligence</h2>
+            <p>Select a company from the sidebar to begin analysis.</p>
+        </main>
+    </div>
+
+    <!-- Compare Modal -->
+    <div id="compare-modal" class="modal-overlay" style="display: none;">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>Compare Stocks (30D)</h2>
+                <button id="close-modal-btn" class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="compare-inputs">
+                    <select id="compare-sym1" class="company-select"></select>
+                    <span class="vs">VS</span>
+                    <select id="compare-sym2" class="company-select"></select>
+                    <button id="run-compare-btn" class="action-btn" style="width: auto; padding: 10px 20px;">Fight!</button>
+                </div>
+                
+                <div id="compare-results" class="compare-results" style="display: none;">
+                    <div id="compare-output"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="/static/app.js"></script>
+</body>
+</html>
